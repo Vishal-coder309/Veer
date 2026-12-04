@@ -1,35 +1,44 @@
-const nodemailer = require('nodemailer');
+// ─── SMTP MAILING DISABLED ───────────────────────────────────────────────────
+// To re-enable: uncomment the block below and delete the no-op sendMail stub.
+//
+// const nodemailer = require('nodemailer');
+//
+// // Create reusable transporter — mirrors Spring's JavaMailSender
+// const transporter = nodemailer.createTransport({
+//   host: process.env.MAIL_HOST,       // smtp.gmail.com
+//   port: Number(process.env.MAIL_PORT), // 587
+//   secure: false,                      // false = STARTTLS (same as starttls.enable=true)
+//   auth: {
+//     user: process.env.MAIL_USER,
+//     pass: process.env.MAIL_PASS,
+//   },
+// });
+//
+// // Verify connection on startup (logs warning, doesn't crash)
+// transporter.verify((err) => {
+//   if (err) console.warn('Mailer not ready:', err.message);
+//   else console.log('Mailer ready — SMTP connected');
+// });
+//
+// /**
+//  * Send a plain/HTML email.
+//  * @param {string} to
+//  * @param {string} subject
+//  * @param {string} html
+//  */
+// const sendMail = async (to, subject, html) => {
+//   return transporter.sendMail({
+//     from: process.env.MAIL_FROM,
+//     to,
+//     subject,
+//     html,
+//   });
+// };
 
-// Create reusable transporter — mirrors Spring's JavaMailSender
-const transporter = nodemailer.createTransport({
-  host: process.env.MAIL_HOST,       // smtp.gmail.com
-  port: Number(process.env.MAIL_PORT), // 587
-  secure: false,                      // false = STARTTLS (same as starttls.enable=true)
-  auth: {
-    user: process.env.MAIL_USER,
-    pass: process.env.MAIL_PASS,
-  },
-});
-
-// Verify connection on startup (logs warning, doesn't crash)
-transporter.verify((err) => {
-  if (err) console.warn('Mailer not ready:', err.message);
-  else console.log('Mailer ready — SMTP connected');
-});
-
-/**
- * Send a plain/HTML email.
- * @param {string} to
- * @param {string} subject
- * @param {string} html
- */
-const sendMail = async (to, subject, html) => {
-  return transporter.sendMail({
-    from: process.env.MAIL_FROM,
-    to,
-    subject,
-    html,
-  });
+// No-op stub: nothing is sent, callers keep working.
+const sendMail = async (to, subject) => {
+  console.log(`[mail disabled] skipped "${subject}" to ${to}`);
+  return {};
 };
 
 // ─── Email Templates ─────────────────────────────────────────────────────────
